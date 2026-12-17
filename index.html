@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelDefend</title>
+<style>
+body {
+  margin: 0;
+  padding: 30px 20px;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: #55aaff; font-size: 34px; }
+.panel {
+  background: #10243c;
+  border: 1px solid #24476b;
+  border-radius: 20px;
+  padding: 25px 18px;
+  margin-top: 35px;
+}
+button, label {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #1677e8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+img { max-width: 100%; margin-top: 20px; border-radius: 12px; }
+#status { color: #a9c5e3; margin-top: 20px; }
+input { display: none; }
+</style>
+</head>
+<body>
+<div style="font-size:55px">🛡️</div>
+<h1>PixelDefend</h1>
+<p>AI IMAGE PROTECTION</p>
+
+<div class="panel">
+<h2>Analyse d'image</h2>
+<label for="photo">📷 Choisir une image</label>
+<input id="photo" type="file" accept="image/*">
+<img id="preview" hidden>
+<button id="analyze" disabled>Analyser mon image</button>
+<p id="status">En attente d'une image</p>
+</div>
+
+<p style="margin-top:40px;color:#7790aa">
+PixelDefend Mobile · Prototype 1.0
+</p>
+
+<script>
+const photo = document.getElementById('photo');
+const preview = document.getElementById('preview');
+const analyze = document.getElementById('analyze');
+const status = document.getElementById('status');
+
+photo.addEventListener('change', () => {
+  const file = photo.files[0];
+  if (!file) return;
+  preview.src = URL.createObjectURL(file);
+  preview.hidden = false;
+  analyze.disabled = false;
+  status.textContent = 'Image importée. Prête pour analyse.';
+});
+
+analyze.addEventListener('click', () => {
+  status.textContent = 'Interface prête. Moteur PixelDefend à intégrer.';
+});
+</script>
+</body>
+</html>
