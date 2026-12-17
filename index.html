@@ -54,7 +54,7 @@ input { display: none; }
 </div>
 
 <p style="margin-top:40px;color:#7790aa">
-PixelDefend Mobile · Prototype 1.0
+PixelDefend Mobile · Prototype 1.1
 </p>
 
 <script>
@@ -69,11 +69,27 @@ photo.addEventListener('change', () => {
   preview.src = URL.createObjectURL(file);
   preview.hidden = false;
   analyze.disabled = false;
-  status.textContent = 'Image importée. Prête pour analyse.';
+  status.textContent = 'Image importée. Prête pour envoi.';
 });
 
-analyze.addEventListener('click', () => {
-  status.textContent = 'Interface prête. Moteur PixelDefend à intégrer.';
+analyze.addEventListener('click', async () => {
+  const file = photo.files[0];
+  if (!file) return;
+
+  status.textContent = 'Connexion au serveur...';
+  analyze.disabled = true;
+
+  try {
+    const response = await fetch('https://pixeldefend.onrender.com/');
+    if (!response.ok) throw new Error('Erreur serveur');
+
+    const result = await response.json();
+    status.textContent = 'Serveur connecté : ' + result.message;
+  } catch (error) {
+    status.textContent = 'Impossible de contacter le serveur. Réessaie.';
+  } finally {
+    analyze.disabled = false;
+  }
 });
 </script>
 </body>
